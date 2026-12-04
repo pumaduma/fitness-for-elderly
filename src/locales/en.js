@@ -149,6 +149,8 @@ export default {
     testimonialTitle: 'Meet the founding team',
     founders: {
       intro: 'Three Hong Kong International School students came together after seeing the needs of seniors in their community — and founded Fitness for the Elderly.',
+      photoAlt: 'Four young organisers standing with a group of older adults in a community activity room, with a projector screen behind them.',
+      photoCaption: 'The founding team with community participants.',
     },
     ctaBand: {
       title: 'Take the first step to better health today',

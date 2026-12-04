@@ -137,6 +137,36 @@ export const CONFIG = {
   data tables; the sim canvas is keyboard-operable (focus + Enter/Space).
 - The health tools include medical disclaimers — they never replace professional advice.
 
+## Session poster (print)
+
+A bilingual A3 poster and A4 handout for the Wednesday 9:00 AM partner session are
+generated from **one** source file, so the wording is only written once:
+
+```bash
+npm run poster                              # both sheets
+node scripts/make-poster.mjs --sheet=a4     # just the A4 handout
+node scripts/make-poster.mjs --sheet=a3 --scale=2.83
+```
+
+| Sheet | Output | Pixels | Print |
+| --- | --- | --- | --- |
+| A3 | `poster/partner-session-wednesday-0900.png` | 3509 × 4964 | 300 dpi |
+| A4 | `poster/partner-session-a4.png` | 2480 × 3508 | 300 dpi |
+
+Edit `poster/partner-session-poster.html`; the type scale switches on `?sheet=a4`,
+so both sheets stay in sync. The renderer refuses to save a clipped sheet — it
+measures content against the page height and exits non-zero on overflow.
+
+## Photos
+
+`public/images/` holds the session group photo at two widths (`640w`, `1160w`) in
+two formats (WebP, with a JPEG fallback), served through `<picture>` on Home and
+About. Alt text and caption live in the locales (`home.founders.photoAlt` /
+`home.founders.photoCaption`) so they switch with the language toggle.
+
+> People in the photos are identifiable. Make sure everyone pictured has agreed to
+> appear on a public website before publishing.
+
 ## Deployment
 
 - **Netlify:** drag the repo in (build `npm run build`, publish `dist`), or

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "verify": "node scripts/verify.mjs",
     "qa": "node scripts/qa.mjs",
-    "reports": "python3 scripts/make-reports.py"
+    "reports": "python3 scripts/make-reports.py",
+    "poster": "node scripts/make-poster.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4"

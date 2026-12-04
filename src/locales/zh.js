@@ -150,6 +150,8 @@ export default {
     testimonialTitle: '認識創辦團隊',
     founders: {
       intro: '三位香港國際學校的學生，因為看見社區長者的需要而走在一起，創立了樂齡健體。',
+      photoAlt: '四位年輕籌辦者與一群長者在一間社區活動室內合照，背後有投影屏幕。',
+      photoCaption: '創辦團隊與社區長者合照。',
     },
     ctaBand: {
       title: '今天就行動，為健康踏出第一步',

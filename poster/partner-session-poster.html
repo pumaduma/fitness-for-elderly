@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="zh-Hant" data-sheet="a3">
+<head>
+<meta charset="utf-8" />
+<title>夥伴雙人課堂 · Partner Session — 樂齡健體 Fitness for the Elderly</title>
+<script>
+  /* The renderer passes ?sheet=a4 to produce the A4 handout from this
+     same source. Content is shared; only the type scale and page
+     margins differ between the A3 poster and the A4 sheet. */
+  (function () {
+    var sheet = new URLSearchParams(location.search).get('sheet');
+    if (sheet === 'a3' || sheet === 'a4') {
+      document.documentElement.setAttribute('data-sheet', sheet);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     Session poster — A3 portrait (1240 × 1754 px canvas).
+     Reuses the website's design tokens so the poster and the
+     site read as one brand.
+     ============================================================ */
+  :root {
+    --coral: #e8613c;
+    --coral-dark: #c1441f;
+    --coral-deeper: #9e3013;
+    --teal: #0f5c5c;
+    --teal-dark: #0a4444;
+    --teal-darker: #073434;
+    --cream: #fff8f0;
+    --cream-2: #fdf0e2;
+    --gold: #f2a93b;
+    --gold-dark: #8a5a00;
+    --ink: #1d2320;
+    --ink-soft: #3c4744;
+    --border: #cbb8a3;
+    --district-ssp: #d9534f;
+    --district-kt: #3e8f9e;
+    --district-st: #7a5fb8;
+    --district-tm: #d98e2b;
+    --district-ct: #2e7d5b;
+    --district-tko: #b04a7a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    width: 1240px;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei",
+      "Heiti TC", system-ui, -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .poster {
+    width: 1240px;
+    min-height: 1754px;
+    padding: 46px 52px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead {
+    position: relative;
+    overflow: hidden;
+    background: var(--teal-darker);
+    color: var(--cream);
+    border-radius: 24px;
+    padding: 30px 38px 26px;
+    flex: 0 0 auto;
+  }
+  .masthead .glow {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .glow--a { width: 320px; height: 320px; top: -150px; right: 60px; background: var(--teal); opacity: .55; }
+  .glow--b { width: 260px; height: 260px; bottom: -160px; left: -80px; background: var(--teal); opacity: .45; }
+  .glow--c { width: 150px; height: 150px; top: -60px; left: 330px; background: var(--coral); opacity: .16; }
+
+  .constellation { position: absolute; inset: 0; }
+  .constellation i {
+    position: absolute;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    display: block;
+  }
+
+  .brand { position: relative; display: flex; align-items: center; gap: 20px; }
+  .mark { flex: 0 0 auto; }
+  .brand__zh {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    line-height: 1.1;
+    color: var(--cream);
+    margin: 0;
+  }
+  .brand__en {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 3.4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 6px 0 0;
+  }
+  .tagline {
+    position: relative;
+    margin: 16px 0 0;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: .6px;
+    color: #e8ddc9;
+  }
+
+  /* ---------- Title ---------- */
+  .kicker {
+    display: inline-block;
+    background: var(--coral-deeper);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 4.5px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    margin: 0 0 14px;
+  }
+  .title__zh {
+    margin: 0;
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--teal-dark);
+    letter-spacing: 1px;
+  }
+  .title__en {
+    margin: 6px 0 0;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--coral-dark);
+    letter-spacing: .5px;
+  }
+
+  /* ---------- Facts strip ---------- */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    margin-top: 4px;
+  }
+  .fact {
+    background: #ffffff;
+    border: 2px solid var(--border);
+    border-radius: 15px;
+    padding: 13px 16px 12px;
+  }
+  .fact dt {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin: 0 0 3px;
+  }
+  .fact dd {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--teal-dark);
+  }
+  .fact .en {
+    display: block;
+    margin-top: 2px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: .2px;
+  }
+
+  /* ---------- Two columns of exercises ---------- */
+  /* The columns stretch to fill the A3 sheet; both lists use
+     space-between so the cards breathe evenly instead of leaving a
+     dead band of cream above the footer. */
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+    flex: 1 1 auto;
+  }
+  .col-right { display: flex; flex-direction: column; }
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    justify-content: space-between;
+    flex: 1 1 auto;
+  }
+
+  .item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 16px;
+    background: #ffffff;
+    border: 2px solid #e6d7c5;
+    border-radius: 16px;
+    padding: 21px 22px 21px 18px;
+    align-items: start;
+  }
+  .num {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: var(--coral-deeper);
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .body { min-width: 0; }
+  .zh {
+    font-size: 31px;
+    font-weight: 800;
+    line-height: 1.22;
+    color: var(--ink);
+    margin: 0;
+  }
+  .en {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: .2px;
+    margin: 3px 0 0;
+    line-height: 1.3;
+  }
+  .cue {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin: 8px 0 0;
+  }
+  .rep {
+    display: inline-block;
+    background: var(--gold);
+    color: #2b1a00;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 999px;
+    margin-left: 8px;
+    vertical-align: 3px;
+    letter-spacing: .3px;
+  }
+  .subs { display: flex; gap: 9px; margin-top: 8px; flex-wrap: wrap; }
+  .subs span {
+    background: var(--cream-2);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 13px 6px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    line-height: 1.3;
+  }
+  .subs b { color: var(--coral-deeper); margin-right: 5px; }
+  .subs em {
+    display: block;
+    font-style: normal;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: .1px;
+    margin-top: 1px;
+  }
+
+  /* ---------- Session rules ---------- */
+  .rules {
+    margin-top: 12px;
+    background: var(--teal-darker);
+    color: var(--cream);
+    border-radius: 16px;
+    padding: 18px 22px 19px;
+  }
+  .rules h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .rules ul { margin: 0; padding-left: 22px; }
+  .rules li {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .rules li:last-child { margin-bottom: 0; }
+  .rules li b { color: #ffffff; font-weight: 800; }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    margin-top: auto;
+    border-top: 3px solid var(--teal-dark);
+    padding-top: 15px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex: 0 0 auto;
+  }
+  .safety {
+    background: #fdf3dd;
+    border-left: 7px solid var(--gold);
+    border-radius: 9px;
+    padding: 12px 16px;
+    max-width: 690px;
+  }
+  .safety p { margin: 0; font-size: 15.5px; font-weight: 700; color: #4a3300; line-height: 1.45; }
+  .safety span { display: block; font-size: 13.5px; font-weight: 500; color: #6b4c00; margin-top: 3px; }
+  .signoff { text-align: right; flex: 0 0 auto; }
+  .signoff strong {
+    display: block;
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--teal-dark);
+    letter-spacing: 1.5px;
+  }
+  .signoff em {
+    display: block;
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-dark);
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  /* ============================================================
+     A4 CUT  ·  the print handout
+     ------------------------------------------------------------
+     Same 1240 × 1754 design canvas as the A3 poster, but that
+     canvas is a *sheet*, so physical type size depends on the
+     paper chosen. At 2× the canvas is exactly A4 @300dpi
+     (2480 × 3508); at 2.83× it is A3 @300dpi (3508 × 4961).
+
+     On A4 a design pixel is only 71% as wide in millimetres, so
+     the body copy is scaled up here to hold ~10pt on paper —
+     below that, Chinese body text gets hard for older eyes.
+     ============================================================ */
+  [data-sheet="a4"] .poster      { padding: 38px 44px 32px; gap: 15px; }
+  [data-sheet="a4"] .masthead    { padding: 22px 32px 20px; border-radius: 20px; }
+  [data-sheet="a4"] .glow--a     { width: 250px; height: 250px; top: -125px; }
+  [data-sheet="a4"] .glow--b     { width: 200px; height: 200px; bottom: -125px; }
+  [data-sheet="a4"] .mark        { width: 54px; height: 54px; }
+  [data-sheet="a4"] .brand       { gap: 15px; }
+  [data-sheet="a4"] .brand__zh   { font-size: 37px; letter-spacing: 2.5px; }
+  [data-sheet="a4"] .brand__en   { font-size: 15.5px; letter-spacing: 2.9px; margin-top: 4px; }
+  [data-sheet="a4"] .tagline     { font-size: 15.5px; margin-top: 10px; }
+
+  [data-sheet="a4"] .kicker      { font-size: 13px; letter-spacing: 3.4px; padding: 6px 15px; margin-bottom: 10px; }
+  [data-sheet="a4"] .title__zh   { font-size: 48px; }
+  [data-sheet="a4"] .title__en   { font-size: 23px; margin-top: 3px; }
+
+  [data-sheet="a4"] .facts       { gap: 10px; }
+  [data-sheet="a4"] .fact        { padding: 10px 13px 9px; border-radius: 13px; }
+  [data-sheet="a4"] .fact dt     { font-size: 11.5px; letter-spacing: 1.3px; }
+  [data-sheet="a4"] .fact dd     { font-size: 22px; }
+  [data-sheet="a4"] .fact .en    { font-size: 12px; }
+
+  [data-sheet="a4"] .columns     { gap: 14px; }
+  [data-sheet="a4"] .list        { gap: 17px; }
+  [data-sheet="a4"] .item        { grid-template-columns: 62px 1fr; gap: 16px;
+                                   padding: 26px 22px 26px 18px; border-radius: 15px; }
+  [data-sheet="a4"] .num         { width: 58px; height: 58px; font-size: 27px; border-radius: 14px; }
+  [data-sheet="a4"] .zh          { font-size: 36px; }
+  [data-sheet="a4"] .en          { font-size: 19px; }
+  [data-sheet="a4"] .cue         { font-size: 23.5px; line-height: 1.45; margin-top: 7px; }
+
+  /* The right column is the taller one (5 cards + the rules panel), so
+     its cards keep a fixed rhythm and the dark panel absorbs the slack
+     by growing — that keeps the two columns' gaps visually matched
+     instead of one column spreading to 61px gaps. */
+  [data-sheet="a4"] .col-right .list { justify-content: flex-start; }
+  [data-sheet="a4"] .rules {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  [data-sheet="a4"] .rep         { font-size: 14px; padding: 2px 10px; }
+  [data-sheet="a4"] .subs        { margin-top: 7px; }
+  [data-sheet="a4"] .subs span   { font-size: 14.5px; padding: 4px 11px 5px; }
+  [data-sheet="a4"] .subs em     { font-size: 11.5px; }
+
+  [data-sheet="a4"] .rules       { padding: 14px 18px 15px; border-radius: 13px; margin-top: 9px; }
+  [data-sheet="a4"] .rules h2    { font-size: 17px; letter-spacing: 1.9px; margin-bottom: 8px; }
+  [data-sheet="a4"] .rules li    { font-size: 16.5px; line-height: 1.45; margin-bottom: 4px; }
+
+  [data-sheet="a4"] .footer      { padding-top: 11px; }
+  [data-sheet="a4"] .safety      { padding: 9px 13px; border-left-width: 6px; }
+  [data-sheet="a4"] .safety p    { font-size: 16px; }
+  [data-sheet="a4"] .safety span { font-size: 12.5px; }
+  [data-sheet="a4"] .signoff strong { font-size: 18px; }
+  [data-sheet="a4"] .signoff em  { font-size: 12px; letter-spacing: 1.9px; }
+</style>
+</head>
+<body>
+<article class="poster">
+
+  <!-- ================= Masthead ================= -->
+  <header class="masthead">
+    <div class="glow glow--a"></div>
+    <div class="glow glow--b"></div>
+    <div class="glow glow--c"></div>
+    <div class="constellation" aria-hidden="true">
+      <i style="top:26px;left:300px;background:var(--district-ssp)"></i>
+      <i style="top:70px;left:470px;background:var(--district-kt);width:9px;height:9px"></i>
+      <i style="top:30px;left:660px;background:var(--district-st);width:10px;height:10px"></i>
+      <i style="top:96px;left:790px;background:var(--district-tm);width:8px;height:8px"></i>
+      <i style="top:40px;left:930px;background:var(--district-ct)"></i>
+      <i style="top:110px;left:1060px;background:var(--district-tko);width:9px;height:9px"></i>
+    </div>
+
+    <div class="brand">
+      <svg class="mark" width="66" height="66" viewBox="0 0 66 66" aria-hidden="true">
+        <circle cx="33" cy="33" r="32" fill="#0f5c5c"/>
+        <circle cx="33" cy="33" r="18" fill="#e8613c"/>
+        <circle cx="33" cy="33" r="8.5" fill="#f2a93b"/>
+        <circle cx="33" cy="5" r="4" fill="#fff8f0"/>
+      </svg>
+      <div>
+        <p class="brand__zh">樂齡健體</p>
+        <p class="brand__en">Fitness for the Elderly</p>
+      </div>
+    </div>
+
+    <p class="tagline">動起來，活得精彩 &nbsp;·&nbsp; Stay Active, Live Well</p>
+  </header>
+
+  <!-- ================= Title ================= -->
+  <section>
+    <p class="kicker">夥伴雙人課堂 · PARTNER SESSION</p>
+    <h1 class="title__zh">星期三 上午 9:00</h1>
+    <p class="title__en">Wednesday 9:00 AM &nbsp;·&nbsp; 11 partner-assisted exercises</p>
+  </section>
+
+  <!-- ================= Facts ================= -->
+  <section class="facts">
+    <dl class="fact">
+      <dt>教練 Instructor</dt>
+      <dd>Daniel Chua</dd>
+      <span class="en">Session lead</span>
+    </dl>
+    <dl class="fact">
+      <dt>人數 Class size</dt>
+      <dd>30–40 位長者</dd>
+      <span class="en">Elderly participants</span>
+    </dl>
+    <dl class="fact">
+      <dt>節奏 Pace</dt>
+      <dd>每項 5 分鐘</dd>
+      <span class="en">5 minutes per exercise</span>
+    </dl>
+    <dl class="fact">
+      <dt>飲水 Hydration</dt>
+      <dd>每 10 分鐘</dd>
+      <span class="en">Water break every 10 min</span>
+    </dl>
+  </section>
+
+  <!-- ================= Exercises ================= -->
+  <section class="columns">
+
+    <!-- Left column: 1–6 -->
+    <ol class="list">
+      <li class="item">
+        <span class="num">1</span>
+        <div class="body">
+          <p class="zh">雙人輔助背部伸展</p>
+          <p class="en">Partner-assisted back stretch</p>
+          <p class="cue">夥伴托住上背，你慢慢後仰，呼氣放鬆。</p>
+        </div>
+      </li>
+
+      <li class="item">
+        <span class="num">2</span>
+        <div class="body">
+          <p class="zh">雙人輔助側平舉等長伸展</p>
+          <p class="en">Partner-assisted lateral raise (isometric)</p>
+          <p class="cue">向內外互推，穩定停留不彈震。</p>
+        </div>
+      </li>
+
+      <li class="item">
+        <span class="num">3</span>
+        <div class="body">
+          <p class="zh">肩袖肌群等長輔助伸展</p>
+          <p class="en">Assisted rotator cuff stretch (isometric)</p>
+          <p class="cue">肩膀小幅轉動，輕輕對抗；感到刺痛即停。</p>
+        </div>
+      </li>
+
+      <li class="item">
+        <span class="num">4</span>
+        <div class="body">
+          <p class="zh">交替跳躍弓步<span class="rep">每邊 8 次</span></p>
+          <p class="en">Jumping lunges, alternating legs</p>
+          <p class="cue">膝蓋放軟，落地輕，可扶椅或夥伴。</p>
+        </div>
+      </li>
+
+      <li class="item">
+        <span class="num">5</span>
+        <div class="body">
+          <p class="zh">連續向後划臂</p>
+          <p class="en">Continuous back-swinging arms</p>
+          <p class="cue">手臂連續向後划圈，保持自然呼吸。</p>
+          <div class="subs">
+            <span><b>5a</b>雙人輔助擺臂<em>Partner-assisted swing</em></span>
+            <span><b>5b</b>深蹲擺臂<em>Squat &amp; swing</em></span>
+          </div>
+        </div>
+      </li>
+
+      <li class="item">
+        <span class="num">6</span>
+        <div class="body">
+          <p class="zh">雙手分開動作</p>
+          <p class="en">Hand splitting motion</p>
+          <p class="cue">雙手由合攏打開，再慢慢合回。</p>
+        </div>
+      </li>
+    </ol>
+
+    <!-- Right column: 7–11 + rules -->
+    <div class="col-right">
+      <ol class="list">
+        <li class="item">
+          <span class="num">7</span>
+          <div class="body">
+            <p class="zh">雙人踏腳動作</p>
+            <p class="en">Partner foot-stamping motion</p>
+            <p class="cue">與夥伴面對面，交替踏腳，保持平衡。</p>
+          </div>
+        </li>
+
+        <li class="item">
+          <span class="num">8</span>
+          <div class="body">
+            <p class="zh">拍手協調遊戲</p>
+            <p class="en">Hand-slapping coordination game</p>
+            <p class="cue">與夥伴對拍手掌，先慢後快。</p>
+          </div>
+        </li>
+
+        <li class="item">
+          <span class="num">9</span>
+          <div class="body">
+            <p class="zh">後仰二頭肌彎舉</p>
+            <p class="en">Bicep curl, leaning back</p>
+            <p class="cue">身體微後仰，手肘貼身，慢慢彎舉。</p>
+          </div>
+        </li>
+
+        <li class="item">
+          <span class="num">10</span>
+          <div class="body">
+            <p class="zh">雙人交替拉扯</p>
+            <p class="en">Pulling, alternating with partner</p>
+            <p class="cue">與夥伴交替拉扯，力度平均。</p>
+          </div>
+        </li>
+
+        <li class="item">
+          <span class="num">11</span>
+          <div class="body">
+            <p class="zh">章魚式手臂繞圈</p>
+            <p class="en">Octopus arm circles</p>
+            <p class="cue">手臂如章魚觸手般大圈轉動。</p>
+          </div>
+        </li>
+      </ol>
+
+      <aside class="rules">
+        <h2>課堂安排 · How it runs</h2>
+        <ul>
+          <li>主要以<b>雙人（夥伴）</b>形式進行。</li>
+          <li>每項動作約 <b>5 分鐘</b>。</li>
+          <li>每完成 <b>3 項動作</b>，飲水休息。</li>
+          <li>動作以<b>輔助</b>及<b>等長收縮</b>為主。</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= Footer ================= -->
+  <footer class="footer">
+    <div class="safety">
+      <p>量力而為：如有頭暈、胸悶或關節疼痛，請立即告知教練。</p>
+      <span>Work at your own pace. Tell the instructor if you feel dizzy, breathless or have joint pain.</span>
+    </div>
+    <div class="signoff">
+      <strong>樂齡健體</strong>
+      <em>Fitness for the Elderly</em>
+    </div>
+  </footer>
+
+</article>
+</body>
+</html>
